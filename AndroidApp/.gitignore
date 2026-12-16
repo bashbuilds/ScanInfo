@@ -1,0 +1,22 @@
+
+# Android build files
+.gradle/
+build/
+**/build/
+local.properties
+
+# Node.js
+node_modules/
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db

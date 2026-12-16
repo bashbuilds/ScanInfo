@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:id="@+id/camera">
+
+    <!-- CAMERA PREVIEW -->
+
+    <androidx.camera.view.PreviewView
+        android:id="@+id/cameraPreview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:implementationMode="compatible"
+        app:scaleType="fillCenter"
+        tools:ignore="MissingClass" />
+
+
+    <!-- DARK TRANSPARENT OVERLAY -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#55000000" />
+
+
+    <!-- TOP BAR -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="22dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="15dp">
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_camera_control"
+            android:contentDescription="Close camera"
+            android:padding="12dp"
+            android:src="@drawable/ic_close"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Scan Object"
+            android:textColor="#FFFFFF"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnFlash"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_camera_control"
+            android:contentDescription="Flash"
+            android:padding="12dp"
+            android:src="@drawable/ic_flash"
+            app:tint="#FFFFFF" />
+
+    </LinearLayout>
+
+
+    <!-- SCAN FRAME -->
+
+    <FrameLayout
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_gravity="center">
+
+        <!-- CORNER FRAME -->
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_scan_frame" />
+
+    </FrameLayout>
+
+    <!-- SCAN INSTRUCTION -->
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="520dp"
+        android:layout_marginBottom="150dp"
+        android:text="Place the object inside the frame"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp" />
+
+
+    <!-- BOTTOM CONTROLS -->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="130dp"
+        android:layout_gravity="bottom"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="25dp">
+
+        <!-- GALLERY -->
+
+        <ImageButton
+            android:id="@+id/btnGallery"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="40dp"
+            android:background="@drawable/bg_camera_control"
+            android:contentDescription="Gallery"
+            android:padding="14dp"
+            android:src="@drawable/ic_gallery"
+            app:tint="#FFFFFF" />
+
+
+        <!-- CAPTURE -->
+
+        <FrameLayout
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            android:background="@drawable/bg_capture_outer">
+
+            <ImageButton
+                android:id="@+id/btnCapture"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_capture_button"
+                android:contentDescription="Capture image"
+                android:src="@drawable/ic_camera"
+                app:tint="#111827" />
+
+        </FrameLayout>
+
+
+        <!-- EMPTY SPACE FOR BALANCE -->
+
+        <View
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="40dp" />
+
+    </LinearLayout>
+
+</FrameLayout>
