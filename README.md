@@ -159,3 +159,79 @@ Here are some screenshots of the ScanInfo Android application.
 ![ScanInfo Scan Result 1](screenshots/scan_result_1.webp.jpeg)
 
 ![ScanInfo Scan Result 2](screenshots/scan_result_2.webp.jpeg)
+## System Architecture
+
+ScanInfo follows a client-server architecture. The Android application handles user interactions and image selection, while the Node.js backend processes image-analysis requests using the OpenAI API.
+
+### Architecture Flow
+
+```text
+┌─────────────────────────────┐
+│       Android App           │
+│                             │
+│  Java + XML                 │
+│  Camera / Gallery           │
+└──────────────┬──────────────┘
+               │
+               │ Image converted
+               │ to Base64
+               ▼
+┌─────────────────────────────┐
+│       Node.js Backend       │
+│                             │
+│  Express.js REST API        │
+│  POST /analyze              │
+└──────────────┬──────────────┘
+               │
+               │ Image request
+               ▼
+┌─────────────────────────────┐
+│         OpenAI API          │
+│                             │
+│     AI Image Analysis       │
+└──────────────┬──────────────┘
+               │
+               │ Analysis response
+               ▼
+┌─────────────────────────────┐
+│       Node.js Backend       │
+│                             │
+│       JSON Response         │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│        Android App          │
+│                             │
+│  Displays object name,      │
+│  category, description,     │
+│  uses and interesting facts │
+└─────────────────────────────┘
+```
+
+### Main Components
+
+**1. Android Application**
+- Built using Java and XML.
+- Handles camera and gallery image selection.
+- Converts images into Base64 format.
+- Sends requests to the backend.
+- Displays AI-generated results.
+
+**2. Node.js Backend**
+- Built using Node.js and Express.js.
+- Provides the `/analyze` REST API endpoint.
+- Receives image data from the Android application.
+- Communicates with the OpenAI API.
+- Returns analysis results in JSON format.
+
+**3. OpenAI API**
+- Processes submitted images.
+- Identifies objects.
+- Generates descriptions, uses and interesting facts.
+
+### Data Communication
+
+The Android application communicates with the backend using HTTP POST requests with JSON payloads.
+
+The backend communicates with the OpenAI API and returns structured JSON data to the Android application.
