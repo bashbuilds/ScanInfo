@@ -146,3 +146,16 @@ LinkedIn: https://www.linkedin.com/in/bashiru-faruq
 
 **Project:** ScanInfo  
 **Status:** In Development
+## Application Screenshots
+
+Here are some screenshots of the ScanInfo Android application.
+
+### Home Screen
+
+![ScanInfo Home Screen](screenshots/home_page.webp.jpeg)
+
+### AI Object Recognition – Scan Result
+
+![ScanInfo Scan Result 1](screenshots/scan_result_1.webp.jpeg)
+
+![ScanInfo Scan Result 2](screenshots/scan_result_2.webp.jpeg)
